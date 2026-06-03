@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FuzzyStress — Academic Stress Diagnostic Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-body">
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-group">
+        <div class="logo-icon-box">
+          <i data-lucide="brain" class="logo-icon-svg"></i>
+        </div>
+        <div>
+          <h1 class="site-title">
+            Fuzzy<span class="title-badge">Deteksi</span>
+          </h1>
+          <p class="site-subtitle">Sistem Deteksi Tingkat Stress</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <nav class="tab-nav">
+          <button data-tab="kalkulator" onclick="switchTab('kalkulator')"
+            class="tab-btn tab-btn-base bg-indigo-600 text-white shadow-sm">
+            <!--<i data-lucide="sliders-horizontal" class="tab-btn-icon">-->
+            </i> Analisis
+          </button>
+          <!--<button data-tab="data" onclick="switchTab('data')"
+            class="tab-btn tab-btn-base text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
+            <i data-lucide="database" class="tab-btn-icon">-
+            </i> Dataset
+          </button>-->
+          <button data-tab="metodologi" onclick="switchTab('metodologi')"
+            class="tab-btn tab-btn-base text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
+            <!--<i data-lucide="info" class="tab-btn-icon">-->
+            </i> Rule &amp; Kurva
+          </button>
+          <!--<button data-tab="paper" onclick="switchTab('paper')"
+            class="tab-btn tab-btn-base text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
+            <i data-lucide="file-text" class="tab-btn-icon"></i> Paper
+          </button>-->
+        </nav>
+        <!--<div class="header-status">
+          <span class="header-status__label">System Status</span>
+          <span class="header-status__value">
+            <span class="header-status__dot"></span> Ready to Analyze
+          </span>
+        </div>-->
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main class="main-content">
+
+    <!-- ===== TAB: KALKULATOR ===== -->
+    <div id="tab-kalkulator" class="tab-content animate-fade-in"> <!--untuk switch tab-->
+      <div class="kalkulator-grid">
+
+        <!-- LEFT: Sliders -->
+        <div class="sliders-col">
+          <div class="slider-card">
+            <div class="slider-watermark">
+              <i data-lucide="sliders-horizontal" class="watermark-icon"></i>
+            </div>
+            <div class="card-heading">
+              <h2 class="card-heading__title">Parameter Variabel</h2>
+              <p class="card-heading__subtitle">Berdasarkan data kriteria mahasiswa riil</p>
+            </div>
+            <!-- Panduan -->
+            <div class="panduan-box">
+              <div class="panduan-title">
+                <i data-lucide="info" class="panduan-icon"></i> Panduan Pengukuran Nilai Riil
+              </div>
+              <p class="panduan-text">
+                Agar hasil diagnosa tingkat stress akurat, silakan sesuaikan pergerakan slider di bawah ini dengan kondisi emosional dan fisik asli Anda sehari-hari sesuai deskripsi klasifikasi kriteria di masing-masing variabel.
+              </p>
+            </div>
+
+            <div class="sliders-list">
+              <!-- Slider 1: Academic Pressure -->
+              <div class="slider-item slider-item--indigo">
+                <div class="slider-header">
+                  <label class="slider-label">
+                    <i data-lucide="trending-up" class="slider-label-icon slider-label-icon--indigo"></i> Academic Pressure
+                  </label>
+                  <span id="ap-display" class="slider-value slider-value--indigo">3.0 / 5.0</span>
+                </div>
+                <p class="slider-desc">
+                  <strong>Tekanan Akademik:</strong> Beban pikiran karena studi (tumpukan tugas kuliah, tingkat kesulitan materi, beban ujian, dan desakan tenggat waktu).
+                  <span class="slider-hint">• 1.0 - 2.5: Tugas sedikit &amp; santai · 3.0: Beban sedang/normal · 3.5 - 5.0: Tugas menumpuk &amp; sangat tertekan.</span>
+                </p>
+                <input id="ap-slider" type="range" min="1.0" max="5.0" step="0.1" value="3.0"
+                  oninput="onSliderChange()"
+                  class="slider-indigo slider-range">
+                <div class="slider-ticks">
+                  <span>Rendah (1.0)</span><span>Sedang (3.0)</span><span>Tinggi (5.0)</span>
+                </div>
+              </div>
+              <!-- Slider 2: Study Satisfaction -->
+              <div class="slider-item slider-item--pink">
+                <div class="slider-header">
+                  <label class="slider-label">
+                    <i data-lucide="check-circle-2" class="slider-label-icon slider-label-icon--pink"></i> Study Satisfaction
+                  </label>
+                  <span id="ss-display" class="slider-value slider-value--pink">3.0 / 5.0</span>
+                </div>
+                <p class="slider-desc">
+                  <strong>Kepuasan Belajar:</strong> Tingkat kesenangan, kepuasan, dan kenyamanan Anda terhadap proses mengajar, kesesuaian kurikulum, serta kegunaan mata kuliah.
+                  <span class="slider-hint">• 1.0 - 2.5: Kecewa/frustrasi belajar · 3.0: Cukup berminat · 3.5 - 5.0: Sangat puas &amp; enjoy kuliah.</span>
+                </p>
+                <input id="ss-slider" type="range" min="1.0" max="5.0" step="0.1" value="3.0"
+                  oninput="onSliderChange()"
+                  class="slider-pink slider-range">
+                <div class="slider-ticks">
+                  <span>Kurang (1.0)</span><span>Sedang (3.0)</span><span>Puas (5.0)</span>
+                </div>
+              </div>
+              <!-- Slider 3: Sleep Duration -->
+              <div class="slider-item slider-item--emerald">
+                <div class="slider-header">
+                  <label class="slider-label">
+                    <i data-lucide="moon" class="slider-label-icon slider-label-icon--emerald"></i> Sleep Duration
+                  </label>
+                  <span id="sd-display" class="slider-value slider-value--emerald">6.5 Jam</span>
+                </div>
+                <p class="slider-desc">
+                  <strong>Durasi Tidur:</strong> Rata-rata waktu istirahat (tidur) Anda di malam hari pasca pengerjaan tugas akademik dalam satuan jam.
+                  <span class="slider-hint">• &lt; 5 Jam: Kurang tidur (berisiko) · 5 - 8 Jam: Cukup (sehat/normal) · &gt; 8 Jam: Lebih dari cukup.</span>
+                </p>
+                <input id="sd-slider" type="range" min="0.0" max="10.0" step="0.1" value="6.5"
+                  oninput="onSliderChange()"
+                  class="slider-emerald slider-range">
+                <div class="slider-ticks">
+                  <span>Kurang (&lt;5j)</span><span>Cukup (7j)</span><span>Lebih (9j+)</span>
+                </div>
+              </div>
+              <!-- Slider 4: Study Hours -->
+              <div class="slider-item slider-item--amber">
+                <div class="slider-header">
+                  <label class="slider-label">
+                    <i data-lucide="clock" class="slider-label-icon slider-label-icon--amber"></i> Daily Study Hours
+                  </label>
+                  <span id="sh-display" class="slider-value slider-value--amber">6.0 Jam</span>
+                </div>
+                <p class="slider-desc">
+                  <strong>Jam Belajar Harian:</strong> Total jam belajar mandiri, membaca materi kuliah, menulis skripsi, atau praktek coding di luar jam kuliah wajib kelas harian.
+                  <span class="slider-hint">• 0 - 2 Jam: Sedikit belajar · 3 - 7 Jam: Sedang/aktif · &gt; 8 Jam: Belajar sangat intensif/banyak tugas.</span>
+                </p>
+                <input id="sh-slider" type="range" min="0.0" max="12.0" step="0.1" value="6.0"
+                  oninput="onSliderChange()"
+                  class="slider-amber slider-range">
+                <div class="slider-ticks">
+                  <span>Sedikit (0-2j)</span><span>Sedang (6j)</span><span>Banyak (10j+)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Presets -->
+            <div class="presets-bar">
+              <span class="presets-label">Presets</span>
+              <div class="presets-group">
+                <button onclick="applyPreset('sehat')" class="preset-btn">Balanced</button>
+                <button onclick="applyPreset('sedang')" class="preset-btn">Medium</button>
+                <button onclick="applyPreset('parah')" class="preset-btn preset-btn--danger">High Risk</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teori Card -->
+          <div class="teori-card">
+            <div class="teori-card__header">
+              <i data-lucide="book-open" class="teori-icon"></i> Konteks Teori Tsukamoto
+            </div>
+            <p class="teori-card__text">
+              Setiap aturan dievaluasi derajat keanggotaannya menggunakan logika minimum untuk memperoleh nilai alfa-predikat, selanjutnya mencari nilai z yang bersesuaian dengan batas monotonnya. Hasil akhir diperoleh via bobot rata-rata tertimbang.
+            </p>
+            <button onclick="switchTab('metodologi')" class="teori-card__link">
+              Lihat rumus &amp; kurva visualisasi <i data-lucide="chevron-right" class="teori-chevron"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: Results -->
+        <div class="results-col">
+
+          <!-- Result Card -->
+          <div class="result-card">
+            <div id="result-gradient-bar" class="h-1.5 bg-gradient-to-r from-indigo-500 to-pink-500"></div>
+            <div class="result-card__body">
+              <div class="result-card__top">
+                <div class="result-card__title-group">
+                  <span class="result-card__label">Analysis Output</span>
+                  <h2 class="result-card__title">Stress Level Assessment</h2>
+                </div>
+                <div id="result-badge" class="px-4 py-2 rounded-full border text-xs font-bold uppercase tracking-wider bg-sky-50 text-sky-700 border-sky-200">
+                  Stres Sedang
+                </div>
+              </div>
+              <div class="result-card__content">
+                <!-- Ring Progress -->
+                <div class="ring-col">
+                  <div class="ring-wrapper">
+                    <svg class="ring-svg" viewBox="0 0 160 160">
+                      <circle cx="80" cy="80" r="70" stroke="#f1f5f9" stroke-width="12" fill="transparent"/>
+                      <circle id="progress-ring-circle" cx="80" cy="80" r="70" stroke="url(#indigoGrad)" stroke-width="12" fill="transparent"
+                        stroke-dasharray="440" stroke-dashoffset="220" stroke-linecap="round" class="ring-transition"/>
+                      <defs>
+                        <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#4f46e5"/>
+                          <stop offset="100%" stop-color="#ec4899"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div class="ring-center">
+                      <span class="ring-label">Score</span>
+                      <span id="score-value" class="ring-score">50</span>
+                      <span class="ring-sublabel">dari 100</span>
+                    </div>
+                  </div>
+                </div>
+                <!-- Deskripsi -->
+                <div class="desc-col">
+                  <h4 class="desc-col__heading">Deskripsi Kondisi</h4>
+                  <div class="desc-col__body">
+                    <p id="desc-main" class="desc-col__main">Tingkat stress terhitung. Berdasarkan aturan logika fuzzy Tsukamoto, parameter Anda dikategorikan sebagai <strong class="text-indigo-600 font-semibold" id="desc-status">Stres Sedang</strong>.</p>
+                    <div class="factor-box">
+                      <span class="factor-box__label">Identifikasi Faktor Utama</span>
+                      <p id="factor-text" class="factor-box__text">Beban kerja sedang, pastikan kualitas istirahat dipertahankan seimbang.</p>
+                    </div>
+                    <div class="badge-row">
+                      <span id="active-rules-count" class="info-badge">
+                        <i data-lucide="sliders-horizontal" class="h-3 w-3 text-indigo-500"></i> 0 Aturan Aktif
+                      </span>
+                      <span class="info-badge">
+                        <i data-lucide="sparkles" class="h-3 w-3 text-pink-500"></i> Defuzzifikasi Valid
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Stress scale bar -->
+              <div class="stress-scale">
+                <div class="stress-scale__labels">
+                  <span>Rendah (0 - 35)</span><span>Sedang (35 - 60)</span><span>Tinggi (&gt; 60)</span>
+                </div>
+                <div class="stress-scale__bar">
+                  <div class="stress-zone stress-zone--low"></div>
+                  <div class="stress-zone stress-zone--mid"></div>
+                  <div class="stress-zone stress-zone--high"></div>
+                  <div id="stress-indicator" class="stress-indicator" style="left:50%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fuzzifikasi Card -->
+          <div class="fuzzy-card">
+            <h3 class="fuzzy-card__title">
+              <i data-lucide="brain" class="fuzzy-card__icon"></i>
+              Hasil Fuzzifikasi &amp; Derajat Keanggotaan (μ)
+            </h3>
+            <div class="fuzzy-grid">
+              <!-- AP -->
+              <div class="membership-panel">
+                <span class="membership-panel__label membership-panel__label--indigo">Academic Pressure</span>
+                <div class="membership-bars">
+                  <div class="membership-row"><span>Rendah</span><span id="mu-ap-rendah" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-ap-rendah" class="mu-bar mu-bar--indigo-600" style="width:0%"></div></div>
+                  <div class="membership-row"><span>Sedang</span><span id="mu-ap-sedang" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-ap-sedang" class="mu-bar mu-bar--indigo-400" style="width:0%"></div></div>
+                  <div class="membership-row"><span>Tinggi</span><span id="mu-ap-tinggi" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-ap-tinggi" class="mu-bar mu-bar--indigo-300" style="width:0%"></div></div>
+                </div>
+              </div>
+              <!-- SS -->
+              <div class="membership-panel">
+                <span class="membership-panel__label membership-panel__label--pink">Study Satisfaction</span>
+                <div class="membership-bars">
+                  <div class="membership-row"><span>Rendah</span><span id="mu-ss-rendah" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-ss-rendah" class="mu-bar mu-bar--pink-600" style="width:0%"></div></div>
+                  <div class="membership-row"><span>Sedang</span><span id="mu-ss-sedang" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-ss-sedang" class="mu-bar mu-bar--pink-400" style="width:0%"></div></div>
+                  <div class="membership-row"><span>Tinggi</span><span id="mu-ss-tinggi" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-ss-tinggi" class="mu-bar mu-bar--pink-300" style="width:0%"></div></div>
+                </div>
+              </div>
+              <!-- SD -->
+              <div class="membership-panel">
+                <span class="membership-panel__label membership-panel__label--emerald">Sleep Duration</span>
+                <div class="membership-bars">
+                  <div class="membership-row"><span>Kurang</span><span id="mu-sd-kurang" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-sd-kurang" class="mu-bar mu-bar--emerald-600" style="width:0%"></div></div>
+                  <div class="membership-row"><span>Cukup</span><span id="mu-sd-cukup" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-sd-cukup" class="mu-bar mu-bar--emerald-400" style="width:0%"></div></div>
+                  <div class="membership-row"><span>Lebih</span><span id="mu-sd-lebih" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-sd-lebih" class="mu-bar mu-bar--emerald-300" style="width:0%"></div></div>
+                </div>
+              </div>
+              <!-- SH -->
+              <div class="membership-panel">
+                <span class="membership-panel__label membership-panel__label--amber">Study Hours</span>
+                <div class="membership-bars">
+                  <div class="membership-row"><span>Sedikit</span><span id="mu-sh-sedikit" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-sh-sedikit" class="mu-bar mu-bar--amber-600" style="width:0%"></div></div>
+                  <div class="membership-row"><span>Sedang</span><span id="mu-sh-sedang" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-sh-sedang" class="mu-bar mu-bar--amber-400" style="width:0%"></div></div>
+                  <div class="membership-row"><span>Banyak</span><span id="mu-sh-banyak" class="font-mono">0.000</span></div>
+                  <div class="mu-bar-track"><div id="bar-sh-banyak" class="mu-bar mu-bar--amber-300" style="width:0%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: METODOLOGI ===== -->
+    <div id="tab-metodologi" class="tab-content hidden animate-fade-in">
+      <div class="metod-stack">
+        <div class="metod-intro-card">
+          <h3 class="metod-intro-card__title">
+            <i data-lucide="sliders-horizontal" class="metod-intro-icon"></i>
+            Sistem Inferensi FIS Tsukamoto (Fuzzy Logic)
+          </h3>
+          <p class="metod-intro-card__text">
+            Sistem inferensi fuzzy Tsukamoto menggunakan variabel konsekuensi yang monoton. Setiap kondisi pada bagian IF melahirkan derajat kebenaran α-predikat tertentu, yang kemudian mencari nilai crisp output z_i berdasarkan invers batas keanggotaan monotonnya.
+          </p>
+        </div>
+
+        <!-- Kurva plots -->
+        <div class="kurva-grid">
+          <!-- Academic Pressure Curve -->
+          <div class="kurva-card">
+            <div class="kurva-card__header">
+              <span class="kurva-card__name">Academic Pressure (1.0 - 5.0)</span>
+              <span id="curve-ap-label" class="kurva-card__value kurva-card__value--indigo">Input: 3.0</span>
+            </div>
+            <div class="kurva-svg-wrap">
+              <svg class="kurva-svg" viewBox="0 0 400 150" preserveAspectRatio="none">
+                <path d="M 0,20 L 150,20 L 300,130" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+                <text x="10" y="15" fill="#4f46e5" font-size="9" font-weight="bold">Rendah (1,1,2.5)</text>
+                <path d="M 50,130 L 200,20 L 350,130" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+                <text x="155" y="15" fill="#9333ea" font-size="9" font-weight="bold">Sedang (1.5,3,4.5)</text>
+                <path d="M 250,130 L 400,20" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+                <text x="295" y="100" fill="#e11d48" font-size="9" font-weight="bold">Tinggi (3.5,5)</text>
+                <line id="ap-curve-line" x1="200" y1="0" x2="200" y2="150" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <circle id="ap-curve-circle" cx="200" cy="75" r="4" fill="#f59e0b"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Study Satisfaction Curve -->
+          <div class="kurva-card">
+            <div class="kurva-card__header">
+              <span class="kurva-card__name">Study Satisfaction (1.0 - 5.0)</span>
+              <span id="curve-ss-label" class="kurva-card__value kurva-card__value--pink">Input: 3.0</span>
+            </div>
+            <div class="kurva-svg-wrap">
+              <svg class="kurva-svg" viewBox="0 0 400 150" preserveAspectRatio="none">
+                <path d="M 0,20 L 150,20 L 300,130" fill="none" stroke="#db2777" stroke-width="2.5"/>
+                <text x="10" y="15" fill="#db2777" font-size="9" font-weight="bold">Rendah (1,1,2.5)</text>
+                <path d="M 50,130 L 200,20 L 350,130" fill="none" stroke="#c084fc" stroke-width="2.5"/>
+                <text x="155" y="15" fill="#c084fc" font-size="9" font-weight="bold">Sedang (1.5,3,4.5)</text>
+                <path d="M 250,130 L 400,20" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+                <text x="295" y="100" fill="#e11d48" font-size="9" font-weight="bold">Tinggi (3.5,5)</text>
+                <line id="ss-curve-line" x1="200" y1="0" x2="200" y2="150" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <circle id="ss-curve-circle" cx="200" cy="75" r="4" fill="#f59e0b"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Sleep Duration Curve -->
+          <div class="kurva-card">
+            <div class="kurva-card__header">
+              <span class="kurva-card__name">Sleep Duration (0 - 10 Jam)</span>
+              <span id="curve-sd-label" class="kurva-card__value kurva-card__value--emerald">Input: 6.5 Jam</span>
+            </div>
+            <div class="kurva-svg-wrap">
+              <svg class="kurva-svg" viewBox="0 0 400 150" preserveAspectRatio="none">
+                <path d="M 0,20 L 160,20 L 240,130" fill="none" stroke="#059669" stroke-width="2.5"/>
+                <text x="10" y="15" fill="#059669" font-size="9" font-weight="bold">Kurang (0,0,4,6)</text>
+                <path d="M 160,130 L 280,20 L 360,130" fill="none" stroke="#047857" stroke-width="2.5"/>
+                <text x="200" y="15" fill="#047857" font-size="9" font-weight="bold">Cukup (4,7,9)</text>
+                <path d="M 320,130 L 360,20 L 400,20" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                <text x="305" y="100" fill="#10b981" font-size="9" font-weight="bold">Lebih (8,9,10)</text>
+                <line id="sd-curve-line" x1="260" y1="0" x2="260" y2="150" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <circle id="sd-curve-circle" cx="260" cy="75" r="4" fill="#f59e0b"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Study Hours Curve -->
+          <div class="kurva-card">
+            <div class="kurva-card__header">
+              <span class="kurva-card__name">Study Hours (0 - 12 Jam)</span>
+              <span id="curve-sh-label" class="kurva-card__value kurva-card__value--amber">Input: 6.0 Jam</span>
+            </div>
+            <div class="kurva-svg-wrap">
+              <svg class="kurva-svg" viewBox="0 0 400 150" preserveAspectRatio="none">
+                <path d="M 0,20 L 66,20 L 166,130" fill="none" stroke="#d97706" stroke-width="2.5"/>
+                <text x="5" y="15" fill="#d97706" font-size="9" font-weight="bold">Sedikit (0,0,2,5)</text>
+                <path d="M 100,130 L 200,20 L 300,130" fill="none" stroke="#b45309" stroke-width="2.5"/>
+                <text x="155" y="15" fill="#b45309" font-size="9" font-weight="bold">Sedang (3,6,9)</text>
+                <path d="M 266,130 L 333,20 L 400,20" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                <text x="300" y="100" fill="#f59e0b" font-size="9" font-weight="bold">Banyak (8,10,12)</text>
+                <line id="sh-curve-line" x1="200" y1="0" x2="200" y2="150" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <circle id="sh-curve-circle" cx="200" cy="75" r="4" fill="#f59e0b"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Defuzzifikasi Formula -->
+        <div class="defuzz-card">
+          <h4 class="defuzz-card__title">Proses Defuzzifikasi Bobot Rata-Rata (Weighted Average)</h4>
+          <div class="defuzz-formula-box">
+            <div class="defuzz-formula-box__header">Σ (α_predikat × z_rules) / Σ α_predikat</div>
+            <div class="defuzz-formula-box__body">
+              <p>Rumus Defuzzifikasi Tsukamoto yang Terproses:</p>
+              <div id="formula-numerator" class="defuzz-formula-line defuzz-formula-line--indigo">z* = ...</div>
+              <div id="formula-result" class="defuzz-formula-line defuzz-formula-line--emerald">z* = ... / ... = <span class="font-bold text-lg text-slate-900 underline" id="formula-score">0</span></div>
+            </div>
+          </div>
+          <!-- Active rules list -->
+          <div class="active-rules-section">
+            <h5 class="active-rules-section__title">Daftar Aturan Anteseden yang Aktif pada Evaluasi (α &gt; 0)</h5>
+            <div id="active-rules-list" class="active-rules-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Universitas Jenderal Soedirman. Seluruh Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

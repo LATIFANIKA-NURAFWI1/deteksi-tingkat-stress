@@ -1,0 +1,6 @@
+{
+  "name": "Pendeteksi Stress Tsukamoto",
+  "description": "Sistem Pendeteksi Tingkat Stress Mahasiswa karena Tugas dengan Logika Fuzzy Metode Tsukamoto",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
