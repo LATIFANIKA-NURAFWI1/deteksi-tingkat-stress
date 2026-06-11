@@ -1,9 +1,3 @@
-/* ================================================
-   FuzzyStress - Custom Stylesheet
-   Suplemen untuk Tailwind CSS CDN
-   ================================================ */
-
-/* ---- Fade-in animation ---- */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -12,14 +6,11 @@
   animation: fadeIn 0.35s ease-out both;
 }
 
-/* ---- Ring progress smooth transition ---- */
 .ring-transition {
   transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ================================================
-   Custom Range Slider Styling
-   ================================================ */
+/*Range Slider*/
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
@@ -52,56 +43,34 @@ input[type="range"]::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* Indigo slider */
 .slider-indigo { background: #e0e7ff; }
 .slider-indigo::-webkit-slider-thumb { background: #4f46e5; }
 .slider-indigo::-moz-range-thumb { background: #4f46e5; }
 
-/* Pink slider */
 .slider-pink { background: #fce7f3; }
 .slider-pink::-webkit-slider-thumb { background: #db2777; }
 .slider-pink::-moz-range-thumb { background: #db2777; }
 
-/* Emerald slider */
 .slider-emerald { background: #d1fae5; }
 .slider-emerald::-webkit-slider-thumb { background: #059669; }
 .slider-emerald::-moz-range-thumb { background: #059669; }
 
-/* Amber slider */
 .slider-amber { background: #fef3c7; }
 .slider-amber::-webkit-slider-thumb { background: #d97706; }
 .slider-amber::-moz-range-thumb { background: #d97706; }
 
-/* ---- Smooth scrollbar ---- */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 3px; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-/* ---- Table row hover ---- */
 tbody tr { transition: background-color 0.12s ease; }
 
-/* ============================================================
-   TAILWIND → VANILLA CSS MIGRATION
-   FuzzyStress — Terjemahan lengkap utility class Tailwind
-   APPEND ONLY — Tidak ada kode lama di atas yang diubah
-   ============================================================ */
-
-/* ----------------------------------------------------------
-   RESET DASAR
-   ---------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
-/* ----------------------------------------------------------
-   HIDDEN — digunakan JS untuk switch tab
-   ---------------------------------------------------------- */
 .hidden { display: none !important; }
 
-/* ----------------------------------------------------------
-   PAGE BODY
-   min-h-screen bg-slate-50 text-slate-900 font-sans
-   selection:bg-indigo-600 selection:text-white
-   ---------------------------------------------------------- */
+/*PAGE BODY*/
 .page-body {
   min-height: 100vh;
   background-color: #f8fafc;
@@ -113,11 +82,7 @@ tbody tr { transition: background-color 0.12s ease; }
   color: #ffffff;
 }
 
-/* ----------------------------------------------------------
-   SITE HEADER
-   border-b border-slate-200 bg-white/95 sticky top-0
-   z-50 shadow-sm backdrop-blur-md
-   ---------------------------------------------------------- */
+/*SITE HEADER*/
 .site-header {
   border-bottom: 1px solid #e2e8f0;
   background-color: rgba(255, 255, 255, 0.95);
@@ -129,8 +94,6 @@ tbody tr { transition: background-color 0.12s ease; }
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4
-   flex flex-col md:flex-row md:items-center md:justify-between gap-4 */
 .header-inner {
   max-width: 80rem;
   margin-left: auto;
@@ -150,18 +113,12 @@ tbody tr { transition: background-color 0.12s ease; }
   }
 }
 
-/* ----------------------------------------------------------
-   LOGO GROUP
-   flex items-center gap-3
-   ---------------------------------------------------------- */
 .logo-group {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-/* h-10 w-10 rounded-xl bg-indigo-600 flex items-center
-   justify-center shadow-md shadow-indigo-600/20 */
 .logo-icon-box {
   height: 2.5rem;
   width: 2.5rem;
@@ -175,15 +132,12 @@ tbody tr { transition: background-color 0.12s ease; }
   flex-shrink: 0;
 }
 
-/* h-5 w-5 text-white */
 .logo-icon-svg {
   height: 1.25rem;
   width: 1.25rem;
   color: #ffffff;
 }
 
-/* text-xl font-extrabold tracking-tight text-slate-900
-   flex items-center gap-2 */
 .site-title {
   font-size: 1.25rem;
   font-weight: 800;
@@ -196,8 +150,6 @@ tbody tr { transition: background-color 0.12s ease; }
   line-height: 1.4;
 }
 
-/* text-xs font-bold bg-indigo-50 text-indigo-600
-   px-2 py-0.5 rounded-full border border-indigo-100 */
 .title-badge {
   font-size: 0.75rem;
   font-weight: 700;
@@ -208,7 +160,6 @@ tbody tr { transition: background-color 0.12s ease; }
   border: 1px solid #e0e7ff;
 }
 
-/* text-[10px] text-slate-500 uppercase tracking-widest font-bold */
 .site-subtitle {
   font-size: 10px;
   color: #64748b;
@@ -218,10 +169,7 @@ tbody tr { transition: background-color 0.12s ease; }
   margin: 0;
 }
 
-/* ----------------------------------------------------------
-   HEADER ACTIONS & TAB NAV
-   ---------------------------------------------------------- */
-/* flex items-center flex-wrap gap-3 */
+/*HEADER ACTIONS & TAB NAV*/
 .header-actions {
   display: flex;
   align-items: center;
@@ -229,7 +177,6 @@ tbody tr { transition: background-color 0.12s ease; }
   gap: 0.75rem;
 }
 
-/* flex flex-wrap gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 */
 .tab-nav {
   display: flex;
   flex-wrap: wrap;
@@ -240,8 +187,6 @@ tbody tr { transition: background-color 0.12s ease; }
   border: 1px solid #e2e8f0;
 }
 
-/* px-3.5 py-1.5 text-xs font-bold rounded-lg
-   transition-all duration-200 flex items-center gap-1.5 */
 .tab-btn-base {
   padding: 0.375rem 0.875rem;
   font-size: 0.75rem;
@@ -258,10 +203,7 @@ tbody tr { transition: background-color 0.12s ease; }
   line-height: 1.4;
 }
 
-/* ----------------------------------------------------------
-   MAIN CONTENT
-   max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8
-   ---------------------------------------------------------- */
+/*MAIN CONTENT*/
 .main-content {
   max-width: 80rem;
   margin-left: auto;
@@ -271,10 +213,7 @@ tbody tr { transition: background-color 0.12s ease; }
 @media (min-width: 640px)  { .main-content { padding-left: 1.5rem; padding-right: 1.5rem; } }
 @media (min-width: 1024px) { .main-content { padding-left: 2rem;   padding-right: 2rem;   } }
 
-/* ----------------------------------------------------------
-   KALKULATOR GRID
-   grid grid-cols-1 lg:grid-cols-12 gap-8 items-start
-   ---------------------------------------------------------- */
+/*KALKULATOR GRID*/
 .kalkulator-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -287,10 +226,7 @@ tbody tr { transition: background-color 0.12s ease; }
   .results-col              { grid-column: span 7; }
 }
 
-/* ----------------------------------------------------------
-   SLIDERS COLUMN  /  RESULTS COLUMN
-   lg:col-span-5 space-y-6  /  lg:col-span-7 space-y-6
-   ---------------------------------------------------------- */
+/*SLIDERS COLUMN/RESULTS COLUMN*/
 .sliders-col,
 .results-col {
   display: flex;
@@ -298,11 +234,7 @@ tbody tr { transition: background-color 0.12s ease; }
   gap: 1.5rem;
 }
 
-/* ----------------------------------------------------------
-   SLIDER CARD
-   bg-white p-8 rounded-2xl border border-slate-200 shadow-sm
-   relative overflow-hidden flex flex-col gap-6
-   ---------------------------------------------------------- */
+/*SLIDER CARD*/
 .slider-card {
   background-color: #ffffff;
   padding: 2rem;
@@ -316,7 +248,6 @@ tbody tr { transition: background-color 0.12s ease; }
   gap: 1.5rem;
 }
 
-/* absolute top-0 right-0 p-4 opacity-[0.03] pointer-events-none */
 .slider-watermark {
   position: absolute;
   top: 0;
@@ -325,21 +256,19 @@ tbody tr { transition: background-color 0.12s ease; }
   opacity: 0.03;
   pointer-events: none;
 }
-/* h-28 w-28 text-indigo-600 */
 .watermark-icon {
   height: 7rem;
   width: 7rem;
   color: #4f46e5;
 }
 
-/* border-l-4 border-indigo-600 pl-4 py-0.5 */
 .card-heading {
   border-left: 4px solid #4f46e5;
   padding-left: 1rem;
   padding-top: 0.125rem;
   padding-bottom: 0.125rem;
 }
-/* font-extrabold text-slate-800 tracking-tight text-base */
+
 .card-heading__title {
   font-weight: 800;
   color: #1e293b;
@@ -347,7 +276,7 @@ tbody tr { transition: background-color 0.12s ease; }
   font-size: 1rem;
   margin: 0 0 0.125rem;
 }
-/* text-xs text-slate-400 font-medium */
+
 .card-heading__subtitle {
   font-size: 0.75rem;
   color: #94a3b8;
@@ -355,11 +284,7 @@ tbody tr { transition: background-color 0.12s ease; }
   margin: 0;
 }
 
-/* ----------------------------------------------------------
-   PANDUAN BOX
-   bg-indigo-50/40 border border-indigo-100/60 rounded-xl
-   p-4 text-xs text-indigo-950 space-y-1.5 leading-relaxed
-   ---------------------------------------------------------- */
+/*PANDUAN BOX*/
 .panduan-box {
   background-color: rgba(238, 242, 255, 0.4);
   border: 1px solid rgba(224, 231, 255, 0.6);
@@ -372,7 +297,7 @@ tbody tr { transition: background-color 0.12s ease; }
   gap: 0.375rem;
   line-height: 1.625;
 }
-/* font-bold flex items-center gap-1.5 text-indigo-800 */
+
 .panduan-title {
   font-weight: 700;
   display: flex;
@@ -380,13 +305,13 @@ tbody tr { transition: background-color 0.12s ease; }
   gap: 0.375rem;
   color: #3730a3;
 }
-/* h-4 w-4 */
+
 .panduan-icon {
   height: 1rem;
   width: 1rem;
   flex-shrink: 0;
 }
-/* text-slate-600 text-[11px] text-justify */
+
 .panduan-text {
   color: #475569;
   font-size: 11px;
@@ -394,20 +319,14 @@ tbody tr { transition: background-color 0.12s ease; }
   margin: 0;
 }
 
-/* ----------------------------------------------------------
-   SLIDERS LIST  (space-y-6)
-   ---------------------------------------------------------- */
+/*SLIDERS LIST*/
 .sliders-list {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-/* ----------------------------------------------------------
-   SLIDER ITEM
-   bg-slate-50/50 p-5 rounded-2xl border border-slate-200/60
-   space-y-3 transition hover:border-*
-   ---------------------------------------------------------- */
+/*SLIDER ITEM*/
 .slider-item {
   background-color: rgba(248, 250, 252, 0.5);
   padding: 1.25rem;
@@ -423,14 +342,13 @@ tbody tr { transition: background-color 0.12s ease; }
 .slider-item--emerald:hover { border-color: rgba(16, 185, 129, 0.3); }
 .slider-item--amber:hover   { border-color: rgba(245, 158, 11, 0.3); }
 
-/* flex justify-between items-center text-sm */
 .slider-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 0.875rem;
 }
-/* font-semibold text-slate-700 flex items-center gap-2 */
+
 .slider-label {
   font-weight: 600;
   color: #334155;
@@ -438,14 +356,13 @@ tbody tr { transition: background-color 0.12s ease; }
   align-items: center;
   gap: 0.5rem;
 }
-/* h-4 w-4 text-* */
+
 .slider-label-icon           { height: 1rem; width: 1rem; }
 .slider-label-icon--indigo   { color: #6366f1; }
 .slider-label-icon--pink     { color: #ec4899; }
 .slider-label-icon--emerald  { color: #10b981; }
 .slider-label-icon--amber    { color: #f59e0b; }
 
-/* font-bold text-* font-mono text-xs bg-* px-2.5 py-1 rounded-lg border */
 .slider-value {
   font-weight: 700;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -458,7 +375,6 @@ tbody tr { transition: background-color 0.12s ease; }
 .slider-value--emerald { color: #059669; background-color: #ecfdf5; border: 1px solid #d1fae5; }
 .slider-value--amber   { color: #b45309; background-color: #fffbeb; border: 1px solid #fef3c7; }
 
-/* text-[11px] text-slate-500 leading-relaxed text-justify */
 .slider-desc {
   font-size: 11px;
   color: #64748b;
@@ -466,14 +382,14 @@ tbody tr { transition: background-color 0.12s ease; }
   text-align: justify;
   margin: 0;
 }
-/* block mt-1 text-slate-400 text-[10px] */
+
 .slider-hint {
   display: block;
   margin-top: 0.25rem;
   color: #94a3b8;
   font-size: 10px;
 }
-/* w-full bg-slate-200 rounded-lg h-2 cursor-pointer appearance-none */
+
 .slider-range {
   width: 100%;
   background-color: #e2e8f0;
@@ -483,7 +399,7 @@ tbody tr { transition: background-color 0.12s ease; }
   appearance: none;
   -webkit-appearance: none;
 }
-/* flex justify-between text-[10px] text-slate-400 font-bold uppercase tracking-wider */
+
 .slider-ticks {
   display: flex;
   justify-content: space-between;
@@ -494,10 +410,7 @@ tbody tr { transition: background-color 0.12s ease; }
   letter-spacing: 0.05em;
 }
 
-/* ----------------------------------------------------------
-   PRESETS BAR
-   flex items-center justify-between border-t border-slate-100 pt-5 mt-1
-   ---------------------------------------------------------- */
+/*PRESETS BAR*/
 .presets-bar {
   display: flex;
   align-items: center;
@@ -506,7 +419,7 @@ tbody tr { transition: background-color 0.12s ease; }
   padding-top: 1.25rem;
   margin-top: 0.25rem;
 }
-/* text-[10px] font-bold text-slate-400 uppercase tracking-wider */
+
 .presets-label {
   font-size: 10px;
   font-weight: 700;
@@ -514,7 +427,7 @@ tbody tr { transition: background-color 0.12s ease; }
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-/* flex gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 */
+
 .presets-group {
   display: flex;
   gap: 0.25rem;
@@ -523,9 +436,7 @@ tbody tr { transition: background-color 0.12s ease; }
   border-radius: 0.5rem;
   border: 1px solid #e2e8f0;
 }
-/* text-[10px] font-bold text-slate-600 hover:text-slate-900
-   bg-white hover:bg-slate-50 px-2.5 py-1 rounded-md
-   border border-slate-200 shadow-sm transition */
+
 .preset-btn {
   font-size: 10px;
   font-weight: 700;
@@ -541,9 +452,6 @@ tbody tr { transition: background-color 0.12s ease; }
 }
 .preset-btn:hover { color: #0f172a; background-color: #f8fafc; }
 
-/* text-[10px] font-bold text-indigo-700 bg-indigo-50
-   hover:bg-indigo-100 px-2.5 py-1 rounded-md
-   border border-indigo-100 shadow-sm transition */
 .preset-btn--danger {
   color: #4338ca;
   background-color: #eef2ff;
@@ -551,10 +459,7 @@ tbody tr { transition: background-color 0.12s ease; }
 }
 .preset-btn--danger:hover { background-color: #e0e7ff; color: #4338ca; }
 
-/* ----------------------------------------------------------
-   TEORI CARD
-   bg-white border border-slate-200 p-6 rounded-2xl shadow-sm text-sm
-   ---------------------------------------------------------- */
+/*TEORI CARD*/
 .teori-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -563,7 +468,6 @@ tbody tr { transition: background-color 0.12s ease; }
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   font-size: 0.875rem;
 }
-/* flex items-center gap-2 text-indigo-600 font-bold mb-3 */
 .teori-card__header {
   display: flex;
   align-items: center;
@@ -572,9 +476,8 @@ tbody tr { transition: background-color 0.12s ease; }
   font-weight: 700;
   margin-bottom: 0.75rem;
 }
-/* h-4 w-4 */
+
 .teori-icon { height: 1rem; width: 1rem; }
-/* text-slate-500 text-xs leading-relaxed text-justify */
 .teori-card__text {
   color: #64748b;
   font-size: 0.75rem;
@@ -582,8 +485,7 @@ tbody tr { transition: background-color 0.12s ease; }
   text-align: justify;
   margin: 0;
 }
-/* mt-3.5 text-indigo-600 hover:text-indigo-700 font-bold text-xs
-   flex items-center gap-1 hover:underline */
+
 .teori-card__link {
   display: flex;
   align-items: center;
@@ -599,13 +501,9 @@ tbody tr { transition: background-color 0.12s ease; }
   font-family: inherit;
 }
 .teori-card__link:hover { color: #4338ca; text-decoration: underline; }
-/* h-3.5 w-3.5 */
 .teori-chevron { height: 0.875rem; width: 0.875rem; }
 
-/* ----------------------------------------------------------
-   RESULT CARD
-   bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm relative
-   ---------------------------------------------------------- */
+/*RESULT CARD*/
 .result-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -614,11 +512,8 @@ tbody tr { transition: background-color 0.12s ease; }
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   position: relative;
 }
-/* p-8 */
 .result-card__body { padding: 2rem; }
 
-/* flex flex-col md:flex-row md:items-center justify-between
-   gap-6 pb-6 border-b border-slate-100 */
 .result-card__top {
   display: flex;
   flex-direction: column;

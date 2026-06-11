@@ -1,16 +1,6 @@
-/* =========================================================
-   FuzzyStress — app.js
-   Berisi: Dataset (200 mahasiswa), Logika Fuzzy Tsukamoto,
-   Fuzzifikasi, 81 Rules, Inferensi, Defuzzifikasi,
-   Tab Navigation, Dataset Table + Filter + Pagination,
-   SVG Curve Indicator, Progress Ring
-   ========================================================= */
-
 'use strict';
 
-/* =========================================================
-   1. DATASET (200 mahasiswa)
-   ========================================================= */
+/* 1. DATASET (200 mahasiswa) */
 const DATASET = [
   { id: 1, gender: "Male", age: 28, academicPressure: 2.0, studySatisfaction: 4.0, sleepDurationText: "7-8 hours", sleepDurationHours: 7.5, dietaryHabits: "Moderate", suicidalThoughts: "Yes", studyHours: 9, financialStress: 2, familyHistory: "Yes", depression: "No" },
   { id: 2, gender: "Male", age: 28, academicPressure: 4.0, studySatisfaction: 5.0, sleepDurationText: "5-6 hours", sleepDurationHours: 5.5, dietaryHabits: "Healthy", suicidalThoughts: "Yes", studyHours: 7, financialStress: 1, familyHistory: "Yes", depression: "No" },
@@ -214,17 +204,7 @@ const DATASET = [
   { id: 200, gender: "Male", age: 32, academicPressure: 5.0, studySatisfaction: 1.0, sleepDurationText: "More than 8 hours", sleepDurationHours: 9.0, dietaryHabits: "Healthy", suicidalThoughts: "No", studyHours: 2, financialStress: 3, familyHistory: "Yes", depression: "No" }
 ];
 
-/* =========================================================
-   2–5. FUZZY LOGIC (dipindahkan ke app.py / Flask Backend)
-   Fungsi fuzzifyAP, fuzzifySS, fuzzifySD, fuzzifySH,
-   calculateZ, generateRules, dan inferensiTsukamoto
-   sekarang berjalan di server Python.
-   Client hanya memanggil endpoint /api/inferensi via fetch.
-   ========================================================= */
-
-/* =========================================================
-   6. APP STATE
-   ========================================================= */
+/*2. APP STATE*/
 
 let state = {
   ap: 3.0, ss: 3.0, sd: 6.5, sh: 6.0,
@@ -236,16 +216,12 @@ let state = {
   pageSize: 10
 };
 
-/* =========================================================
-   7. TAB NAVIGATION
-   ========================================================= */
+/*3. TAB NAVIGATION*/
 
 function switchTab(tab) {
   state.activeTab = tab;
-  // Hide all tabs
   document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
   document.getElementById('tab-' + tab).classList.remove('hidden');
-  // Update nav buttons
   document.querySelectorAll('.tab-btn').forEach(btn => {
     const isActive = btn.dataset.tab === tab;
     btn.className = btn.className.replace(/bg-indigo-600 text-white shadow-sm|text-slate-600 hover:text-slate-900 hover:bg-slate-200\/60/g, '').trim();
@@ -255,7 +231,6 @@ function switchTab(tab) {
       btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-200/60');
     }
   });
-  // Re-trigger animation
   const content = document.getElementById('tab-' + tab);
   content.classList.remove('animate-fade-in');
   void content.offsetWidth;
@@ -263,9 +238,7 @@ function switchTab(tab) {
   updateAll();
 }
 
-/* =========================================================
-   8. SLIDER HANDLERS & PRESET
-   ========================================================= */
+/*4. SLIDER HANDLERS & PRESET*/
 
 function onSliderChange() {
   state.ap = parseFloat(document.getElementById('ap-slider').value);
@@ -298,9 +271,7 @@ function loadStudentData(student) {
   switchTab('kalkulator');
 }
 
-/* =========================================================
-   9. DATASET FILTER & PAGINATION
-   ========================================================= */
+/*5. DATASET FILTER & PAGINATION*/
 
 function onFilterChange() {
   state.searchQuery = document.getElementById('search-input').value;
@@ -370,7 +341,6 @@ function renderDataset() {
       </tr>`).join('');
   }
 
-  // Pagination UI
   const paginationFooter = document.getElementById('pagination-footer');
   if (totalPages <= 1) {
     paginationFooter.classList.add('hidden');
@@ -384,13 +354,10 @@ function renderDataset() {
     document.getElementById('btn-next').disabled = state.currentPage === totalPages;
   }
 
-  // Re-create Lucide icons inside new rows
   if (window.lucide) lucide.createIcons();
 }
 
-/* =========================================================
-   10. UPDATE KALKULATOR TAB DOM
-   ========================================================= */
+/*6. UPDATE KALKULATOR TAB DOM*/
 
 function updateKalkulator(result) {
   const { ap, ss, sd, sh } = state;
@@ -467,9 +434,7 @@ function updateKalkulator(result) {
   if (window.lucide) lucide.createIcons();
 }
 
-/* =========================================================
-   11. UPDATE METODOLOGI TAB (Kurva + Defuzzifikasi)
-   ========================================================= */
+/*7. METODOLOGI TAB (Kurva + Defuzzifikasi)*/
 
 function updateMetodologi(result) {
   const { ap, ss, sd, sh } = state;
@@ -530,9 +495,7 @@ function updateMetodologi(result) {
   }
 }
 
-/* =========================================================
-   12. DATASET STATS (Runs once)
-   ========================================================= */
+/*8. DATASET STATS*/
 
 function renderDatasetStats() {
   const statAvgSleep = document.getElementById('stat-avg-sleep');
@@ -546,12 +509,9 @@ function renderDatasetStats() {
   document.getElementById('stat-avg-press').textContent = avgPress + ' / 5';
 }
 
-/* =========================================================
-   13. MAIN UPDATE FUNCTION (called on every state change)
-   ========================================================= */
+/*9. MAIN UPDATE FUNCTION*/
 
 async function updateAll() {
-  // Kirim parameter ke Flask backend dan tunggu hasil inferensi
   try {
     const response = await fetch('/api/inferensi', {
       method: 'POST',
@@ -579,20 +539,13 @@ async function updateAll() {
   }
 }
 
-/* =========================================================
-   14. INIT
-   ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Initialize Lucide icons
   if (window.lucide) lucide.createIcons();
 
-  // Render initial dataset stats
   renderDatasetStats();
 
-  // Initial full render
   updateAll();
 
-  // Initial dataset render (for when switching later)
   renderDataset();
 });

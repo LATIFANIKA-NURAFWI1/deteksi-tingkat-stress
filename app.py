@@ -1,21 +1,10 @@
-# =========================================================
-#   FuzzyStress — app.py
-#   Backend Flask: Logika Fuzzy Tsukamoto (Fuzzifikasi,
-#   81 Rules, Inferensi, Defuzzifikasi)
-#   Endpoint: POST /api/inferensi
-# =========================================================
-
 from flask import Flask, request, jsonify, send_from_directory
 import os
 import math
 
 app = Flask(__name__, static_folder='.', static_url_path='')
 
-# =========================================================
 #   1. FUZZIFIKASI
-#   (Terjemahan 1:1 dari fungsi JS: fuzzifyAP, fuzzifySS,
-#    fuzzifySD, fuzzifySH)
-# =========================================================
 
 def fuzzifyAP(x):
     mu = {'rendah': 0.0, 'sedang': 0.0, 'tinggi': 0.0}
@@ -101,10 +90,7 @@ def fuzzifySH(x):
     return mu
 
 
-# =========================================================
 #   2. INVERS Z (Tsukamoto output MF)
-#   (Terjemahan 1:1 dari fungsi JS: calculateZ)
-# =========================================================
 
 def calculateZ(alpha, category):
     if category == 'rendah':
@@ -116,10 +102,7 @@ def calculateZ(alpha, category):
     return 0.0
 
 
-# =========================================================
-#   3. GENERATE 81 RULES
-#   (Terjemahan 1:1 dari fungsi JS: generateRules)
-# =========================================================
+#   3. 81 RULES
 
 def generateRules():
     apKeys = ['rendah', 'sedang', 'tinggi']
@@ -158,14 +141,10 @@ def generateRules():
     return rules
 
 
-# Diinisialisasi sekali saat server start (sama seperti const STRESS_RULES = generateRules())
 STRESS_RULES = generateRules()
 
 
-# =========================================================
 #   4. INFERENSI TSUKAMOTO
-#   (Terjemahan 1:1 dari fungsi JS: inferensiTsukamoto)
-# =========================================================
 
 def inferensiTsukamoto(ap, ss, sd, sh):
     muAP = fuzzifyAP(ap)
@@ -204,7 +183,6 @@ def inferensiTsukamoto(ap, ss, sd, sh):
     elif skorStress > 35:
         status = "Stres Sedang"
 
-    # Kembalian JSON: struktur & nama properti SAMA PERSIS dengan objek JS
     return {
         'skorStress': round(skorStress, 2),
         'status': status,
@@ -218,9 +196,7 @@ def inferensiTsukamoto(ap, ss, sd, sh):
     }
 
 
-# =========================================================
 #   5. FLASK ROUTES
-# =========================================================
 
 @app.route('/')
 def index():
@@ -248,10 +224,6 @@ def api_inferensi():
     result = inferensiTsukamoto(ap, ss, sd, sh)
     return jsonify(result)
 
-
-# =========================================================
-#   6. ENTRY POINT
-# =========================================================
 
 if __name__ == '__main__':
     app.run(debug=True, port=8080)
